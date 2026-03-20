@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bluegrass Lead Guitar Workshop</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Code+Pro:wght@400;600&family=Lora:ital,wght@0,400;0,600;1,400&display=swap');
+
+  :root {
+    --bg: #1a1208;
+    --surface: #231a0e;
+    --surface2: #2e2010;
+    --gold: #c8922a;
+    --gold-light: #e8b44a;
+    --gold-dim: #8a6218;
+    --cream: #f5ead8;
+    --cream-dim: #c4b090;
+    --rust: #b84a1c;
+    --pine: #2d5a27;
+    --pine-light: #4a8a42;
+    --string: #d4aa60;
+    --fret: #8a7a60;
+    --fretboard: #3d2810;
+    --highlight: #e8b44a;
+    --note-root: #c8922a;
+    --note-scale: #4a8a42;
+    --note-blues: #b84a1c;
+    --note-lick: #6a4aaa;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--cream);
+    font-family: 'Lora', Georgia, serif;
+    min-height: 100vh;
+    background-image: 
+      radial-gradient(ellipse at 20% 0%, rgba(200,146,42,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 100%, rgba(45,90,39,0.06) 0%, transparent 60%);
+  }
+
+  header {
+    text-align: center;
+    padding: 2.5rem 1rem 1.5rem;
+    border-bottom: 1px solid rgba(200,146,42,0.2);
+    position: relative;
+  }
+
+  header::before {
+    content: '🎸';
+    font-size: 2.5rem;
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 5vw, 3rem);
+    font-weight: 900;
+    color: var(--gold-light);
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+
+  h1 span {
+    color: var(--cream-dim);
+    font-style: italic;
+    font-weight: 700;
+    font-size: 0.65em;
+    display: block;
+    letter-spacing: 0.05em;
+  }
+
+  .subtitle {
+    color: var(--cream-dim);
+    font-style: italic;
+    margin-top: 0.4rem;
+    font-size: 0.95rem;
+  }
+
+  .main-layout {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 1.5rem 1rem;
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  @media (max-width: 700px) {
+    .main-layout { grid-template-columns: 1fr; }
+  }
+
+  /* SIDEBAR */
+  .sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .panel {
+    background: var(--surface);
+    border: 1px solid rgba(200,146,42,0.18);
+    border-radius: 8px;
+    padding: 1.1rem 1.2rem;
+  }
+
+  .panel-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--gold-dim);
+    margin-bottom: 0.8rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid rgba(200,146,42,0.12);
+  }
+
+  .key-select, .mode-btn {
+    font-family: 'Source Code Pro', monospace;
+    background: var(--surface2);
+    border: 1px solid rgba(200,146,42,0.25);
+    color: var(--cream);
+    border-radius: 5px;
+    padding: 0.45rem 0.6rem;
+    cursor: pointer;
+    font-size: 0.88rem;
+    transition: all 0.18s;
+  }
+
+  .key-select {
+    width: 100%;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23c8922a'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.7rem center;
+    padding-right: 2rem;
+  }
+
+  .key-select:focus { outline: none; border-color: var(--gold); }
+
+  .mode-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.4rem;
+  }
+
+  .mode-btn {
+    text-align: center;
+    padding: 0.5rem 0.3rem;
+    font-size: 0.78rem;
+    line-height: 1.2;
+  }
+
+  .mode-btn:hover { background: var(--surface); border-color: var(--gold); color: var(--gold-light); }
+  .mode-btn.active { background: var(--gold); color: var(--bg); font-weight: 600; border-color: var(--gold); }
+
+  .lick-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .lick-btn {
+    font-family: 'Lora', serif;
+    background: var(--surface2);
+    border: 1px solid rgba(200,146,42,0.15);
+    color: var(--cream-dim);
+    border-radius: 5px;
+    padding: 0.55rem 0.7rem;
+    cursor: pointer;
+    font-size: 0.83rem;
+    text-align: left;
+    transition: all 0.18s;
+    font-style: italic;
+  }
+
+  .lick-btn:hover { border-color: var(--gold); color: var(--cream); background: var(--surface); }
+  .lick-btn.active { border-color: var(--note-lick); color: #c4aaee; background: rgba(106,74,170,0.15); }
+
+  .legend {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.82rem;
+    color: var(--cream-dim);
+  }
+
+  .legend-dot {
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* MAIN CONTENT */
+  .main-content {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  /* FRETBOARD */
+  .fretboard-wrap {
+    background: var(--surface);
+    border: 1px solid rgba(200,146,42,0.18);
+    border-radius: 8px;
+    padding: 1.2rem;
+    overflow-x: auto;
+  }
+
+  .fretboard-label {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--gold-dim);
+    margin-bottom: 1rem;
+  }
+
+  #fretboard-svg {
+    display: block;
+    min-width: 500px;
+    width: 100%;
+  }
+
+  /* INFO BOX */
+  .info-box {
+    background: var(--surface);
+    border: 1px solid rgba(200,146,42,0.18);
+    border-radius: 8px;
+    padding: 1.4rem 1.5rem;
+  }
+
+  .info-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--gold-light);
+    margin-bottom: 0.5rem;
+  }
+
+  .info-desc {
+    color: var(--cream-dim);
+    font-size: 0.92rem;
+    line-height: 1.65;
+    margin-bottom: 1rem;
+  }
+
+  .tab-display {
+    font-family: 'Source Code Pro', monospace;
+    background: var(--bg);
+    border: 1px solid rgba(200,146,42,0.15);
+    border-radius: 5px;
+    padding: 1rem 1.2rem;
+    font-size: 0.82rem;
+    line-height: 1.9;
+    color: var(--gold-light);
+    white-space: pre;
+    overflow-x: auto;
+  }
+
+  .tab-note {
+    font-style: italic;
+    color: var(--cream-dim);
+    font-size: 0.8rem;
+    margin-top: 0.6rem;
+    font-family: 'Lora', serif;
+  }
+
+  .tip-box {
+    background: rgba(45,90,39,0.18);
+    border-left: 3px solid var(--pine-light);
+    border-radius: 0 5px 5px 0;
+    padding: 0.7rem 1rem;
+    margin-top: 0.8rem;
+    font-size: 0.85rem;
+    color: #a0d898;
+    line-height: 1.55;
+  }
+
+  .tip-box strong { color: var(--pine-light); }
+
+  /* TABS NAVIGATION */
+  .view-tabs {
+    display: flex;
+    gap: 0.4rem;
+    margin-bottom: 0;
+  }
+
+  .view-tab {
+    font-family: 'Source Code Pro', monospace;
+    background: var(--surface2);
+    border: 1px solid rgba(200,146,42,0.2);
+    color: var(--cream-dim);
+    border-radius: 5px 5px 0 0;
+    padding: 0.45rem 0.9rem;
+    cursor: pointer;
+    font-size: 0.8rem;
+    transition: all 0.18s;
+    border-bottom: none;
+  }
+
+  .view-tab.active {
+    background: var(--surface);
+    color: var(--gold-light);
+    border-color: rgba(200,146,42,0.3);
+    border-bottom: 1px solid var(--surface);
+    margin-bottom: -1px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .positions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 0.8rem;
+  }
+
+  .position-card {
+    background: var(--surface2);
+    border: 1px solid rgba(200,146,42,0.12);
+    border-radius: 6px;
+    padding: 0.8rem 1rem;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .position-card:hover { border-color: var(--gold); }
+  .position-card.active { border-color: var(--gold); background: rgba(200,146,42,0.08); }
+
+  .pos-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.95rem;
+    color: var(--gold-light);
+    margin-bottom: 0.2rem;
+  }
+
+  .pos-desc {
+    font-size: 0.78rem;
+    color: var(--cream-dim);
+    font-style: italic;
+  }
+
+  .practice-tips {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .practice-tips li {
+    display: flex;
+    gap: 0.7rem;
+    font-size: 0.88rem;
+    color: var(--cream-dim);
+    line-height: 1.5;
+    align-items: flex-start;
+  }
+
+  .practice-tips li::before {
+    content: '♦';
+    color: var(--gold-dim);
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+  }
+
+  footer {
+    text-align: center;
+    padding: 1.5rem;
+    color: var(--gold-dim);
+    font-size: 0.78rem;
+    font-style: italic;
+    border-top: 1px solid rgba(200,146,42,0.1);
+    margin-top: 1rem;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Bluegrass Lead Guitar Workshop<span>From Rhythm to Runs</span></h1>
+  <p class="subtitle">Scales, positions, and licks for the working flatpicker</p>
+</header>
+
+<div class="main-layout">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+
+    <div class="panel">
+      <div class="panel-title">Key</div>
+      <select class="key-select" id="keySelect">
+        <option value="G">G (most common)</option>
+        <option value="A">A</option>
+        <option value="C">C</option>
+        <option value="D">D</option>
+        <option value="E">E</option>
+        <option value="F">F</option>
+        <option value="Bb">Bb</option>
+      </select>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">Scale / Mode</div>
+      <div class="mode-grid">
+        <button class="mode-btn active" data-mode="major_pent">Major Pent.</button>
+        <button class="mode-btn" data-mode="minor_pent">Minor Pent.</button>
+        <button class="mode-btn" data-mode="blues">Blues Scale</button>
+        <button class="mode-btn" data-mode="major">Major Scale</button>
+        <button class="mode-btn" data-mode="mixolydian">Mixolydian</button>
+        <button class="mode-btn" data-mode="dorian">Dorian</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">Common Licks</div>
+      <div class="lick-list" id="lickList">
+        <!-- filled by JS -->
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">Legend</div>
+      <div class="legend">
+        <div class="legend-item"><div class="legend-dot" style="background:var(--note-root)"></div> Root note</div>
+        <div class="legend-item"><div class="legend-dot" style="background:var(--note-scale)"></div> Scale tone</div>
+        <div class="legend-item"><div class="legend-dot" style="background:var(--note-blues)"></div> Blue note (b5 / b3)</div>
+        <div class="legend-item"><div class="legend-dot" style="background:var(--note-lick)"></div> Lick note</div>
+      </div>
+    </div>
+
+  </aside>
+
+  <!-- MAIN -->
+  <div class="main-content">
+
+    <div class="fretboard-wrap">
+      <div class="fretboard-label" id="fbLabel">G Major Pentatonic — all positions</div>
+      <svg id="fretboard-svg" viewBox="0 0 800 220" xmlns="http://www.w3.org/2000/svg"></svg>
+    </div>
+
+    <div>
+      <div class="view-tabs">
+        <button class="view-tab active" data-view="info">Scale Info</button>
+        <button class="view-tab" data-view="positions">Positions</button>
+        <button class="view-tab" data-view="practice">Practice Tips</button>
+      </div>
+
+      <div class="info-box" id="infoPanel">
+        <!-- filled by JS -->
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<footer>Tune up, slow down, and let the notes breathe — that's bluegrass.</footer>
+
+<script>
+// ============================================================
+// DATA
+// ============================================================
+
+const NOTES = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+const ENHARMONIC = {'C#':'Db','D#':'Eb','F#':'Gb','G#':'Ab','A#':'Bb'};
+
+function noteIndex(n) {
+  const map = {'Db':1,'Eb':3,'Gb':6,'Ab':8,'Bb':10};
+  return NOTES.indexOf(n) !== -1 ? NOTES.indexOf(n) : map[n];
+}
+
+// Scale intervals (semitones from root)
+const SCALES = {
+  major_pent:  { name:'Major Pentatonic', intervals:[0,2,4,7,9], color:'#4a8a42' },
+  minor_pent:  { name:'Minor Pentatonic', intervals:[0,3,5,7,10], color:'#6a8aaa' },
+  blues:       { name:'Blues Scale', intervals:[0,3,5,6,7,10], color:'#b84a1c' },
+  major:       { name:'Major Scale', intervals:[0,2,4,5,7,9,11], color:'#4a8a42' },
+  mixolydian:  { name:'Mixolydian', intervals:[0,2,4,5,7,9,10], color:'#8a6aaa' },
+  dorian:      { name:'Dorian', intervals:[0,2,3,5,7,9,10], color:'#6a9aaa' },
+};
+
+// Licks: stored as tab strings, with short descriptions
+const LICKS = {
+  G: [
+    {
+      name: 'G Run (classic)',
+      tag: 'Carter Family staple',
+      tab: `e|------2-0-----------|\nB|----------3-1-0-----|\nG|----------------0---|\nD|--------------------|\nA|--------------------|\nE|-3------------------|\n`,
+      desc: 'The quintessential G run heard in countless bluegrass songs. Starts on the low G, cascades down the top strings. Essential vocabulary.',
+      tip: 'Try this as a turnaround at the end of a G chord. Use a downstroke and let each note ring clearly.'
+    },
+    {
+      name: 'G Pentatonic Box Lick',
+      tag: 'bread-and-butter',
+      tab: `e|------------------5-3-|\nB|--------------5-3-----|\nG|----------4-2---------|\nD|------5-2-------------|\nA|-5-3------------------|\nE|----------------------|\n`,
+      desc: 'A straight descent through the G major pentatonic box (5th position). Great for understanding how the scale lays on the neck.',
+      tip: 'Memorize the "shape" more than the numbers. This same shape moves to any key — slide it up 2 frets for A.'
+    },
+    {
+      name: 'Double-Stop Bluegrass Lick',
+      tag: 'twin-note texture',
+      tab: `e|--------5-5-5---5-3-|\nB|----5-7---------5-3-|\nG|--------------------|\nD|--------------------|\nA|--------------------|\nE|--------------------|\n`,
+      desc: 'Playing two strings at once (double stops) gives that "twin fiddle" sound. Use your ring and pinky fingers together.',
+      tip: 'Squeeze both strings firmly and pick them simultaneously. Bluegrass fiddle players love this interval (3rds).'
+    },
+    {
+      name: 'Hammer-On Lick',
+      tag: 'momentum builder',
+      tab: `e|--------------------|\nB|--3h5-3h5-----------|\nG|----------2h4-2h4---|\nD|------------------2-|\nA|--------------------|\nE|--------------------|\n`,
+      desc: 'Hammer-ons (h) add flow without picking every note. This lick mimics mandolin chop energy and fits over G or C.',
+      tip: '"h" = hammer-on: pick the first note, then bring a finger down hard on the second note without picking again.'
+    },
+  ],
+  A: [
+    {
+      name: 'A Pentatonic Climb',
+      tag: 'position 1',
+      tab: `e|------5-8-----------|\nB|----5---8-----------|\nG|--6-------7---------|\nD|----------7---------|\nA|-5------------------|\nE|--------------------|\n`,
+      desc: 'Climbs through the A major pentatonic. A is huge in bluegrass — "Foggy Mountain Breakdown" lives here.',
+      tip: 'Keep your wrist loose. A common mistake is tensing up in higher positions.'
+    },
+    {
+      name: 'Open-String Pull-off',
+      tag: 'speed trick',
+      tab: `e|-0----0----0--------|\nB|---3p0--3p0---------|\nG|--------------------|\nD|--------------------|\nA|--------------------|\nE|--------------------|\n`,
+      desc: 'Pull-offs (p) to open strings create speed that sounds harder than it is. Very idiomatic bluegrass.',
+      tip: '"p" = pull-off: put two fingers on the string, pick it, then pull the higher finger off to sound the lower note.'
+    },
+  ],
+  D: [
+    {
+      name: 'D Major Run Down',
+      tag: 'fiddle tune feel',
+      tab: `e|-2-0----------------|\nB|-----3-2-0----------|\nG|-----------2-0------|\nD|---------------4-2-0|\nA|--------------------|\nE|--------------------|\n`,
+      desc: 'Tumbles down from high E to open D string — mimics fiddle runs in D tunes like "Old Joe Clark."',
+      tip: 'Let the open strings ring as you move. This is the essence of the flatpicking idiom.'
+    },
+  ],
+  C: [
+    {
+      name: 'C Position Climb',
+      tag: 'open position',
+      tab: `e|--------------------|\nB|------1-3-----------|\nG|----0-----2---------|\nD|--2---------3-------|\nA|-3------------------|\nE|--------------------|\n`,
+      desc: 'Open position C major pentatonic. Connects to common chord shapes you already know.',
+      tip: 'Notice how this starts on your usual C chord fingering. Scales grow from chords!'
+    },
+  ],
+};
+
+// Fretboard: standard tuning open notes
+const STRING_NOTES = ['E','B','G','D','A','E']; // high to low
+const STRING_OPEN  = [40, 35, 31, 26, 21, 16]; // MIDI: high E = 40 (E4)
+
+// ============================================================
+// STATE
+// ============================================================
+let state = {
+  key: 'G',
+  mode: 'major_pent',
+  lick: null,
+  position: null,
+  view: 'info'
+};
+
+// ============================================================
+// FRETBOARD DRAWING
+// ============================================================
+
+const FRET_COUNT = 15;
+const SVG_W = 800, SVG_H = 220;
+const NUT_X = 55, END_X = 790;
+const TOP_Y = 30, BOT_Y = 190;
+const STRING_COUNT = 6;
+
+function fretX(f) {
+  // Equal temperament approximation (linear for display)
+  return NUT_X + (END_X - NUT_X) * (f / FRET_COUNT);
+}
+
+function stringY(s) {
+  return TOP_Y + (BOT_Y - TOP_Y) * (s / (STRING_COUNT - 1));
+}
+
+function drawFretboard() {
+  const svg = document.getElementById('fretboard-svg');
+  svg.innerHTML = '';
+
+  const defs = document.createElementNS('http://www.w3.org/2000/svg','defs');
+  defs.innerHTML = `<linearGradient id="fbGrad" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#4a300e"/>
+    <stop offset="100%" stop-color="#2a1a06"/>
+  </linearGradient>`;
+  svg.appendChild(defs);
+
+  // Fretboard body
+  rect(svg, NUT_X-2, TOP_Y-12, END_X-NUT_X+4, BOT_Y-TOP_Y+24, 'url(#fbGrad)', 4);
+
+  // Frets
+  for(let f=0; f<=FRET_COUNT; f++) {
+    const x = fretX(f);
+    const isNut = f === 0;
+    line(svg, x, TOP_Y-10, x, BOT_Y+10, isNut ? '#c8c0a0' : '#8a7a60', isNut ? 4 : 1.5);
+  }
+
+  // Position markers (dots)
+  [3,5,7,9,12,15].forEach(f => {
+    if(f > FRET_COUNT) return;
+    const x = (fretX(f-1) + fretX(f)) / 2;
+    const y = (TOP_Y + BOT_Y) / 2;
+    circle(svg, x, y, f===12 ? 5 : 4, 'rgba(200,180,120,0.35)');
+    if(f===12) {
+      circle(svg, x, y-18, 4, 'rgba(200,180,120,0.35)');
+      circle(svg, x, y+18, 4, 'rgba(200,180,120,0.35)');
+    }
+  });
+
+  // Strings
+  const thicknesses = [1, 1.2, 1.5, 2, 2.5, 3];
+  for(let s=0; s<STRING_COUNT; s++) {
+    const y = stringY(s);
+    line(svg, NUT_X-2, y, END_X+2, y, '#d4aa60', thicknesses[s]);
+  }
+
+  // Open string names
+  for(let s=0; s<STRING_COUNT; s++) {
+    text(svg, NUT_X - 15, stringY(s)+4, STRING_NOTES[s], '#c8922a', '0.7rem', 'middle');
+  }
+
+  // Fret numbers
+  for(let f=1; f<=FRET_COUNT; f++) {
+    const x = (fretX(f-1) + fretX(f)) / 2;
+    text(svg, x, TOP_Y-18, f.toString(), '#8a7a60', '0.65rem', 'middle');
+  }
+
+  // Draw notes
+  const scaleIntervals = SCALES[state.mode].intervals;
+  const rootIdx = noteIndex(state.key);
+  const blueNotes = state.mode === 'blues' ? [6] : 
+                    (state.mode === 'minor_pent' || state.mode === 'dorian') ? [3] : [];
+
+  for(let s=0; s<STRING_COUNT; s++) {
+    for(let f=0; f<=FRET_COUNT; f++) {
+      const midi = STRING_OPEN[s] + f;
+      const noteClass = ((midi % 12) + 12) % 12;
+      const interval = ((noteClass - rootIdx) + 12) % 12;
+
+      if(scaleIntervals.includes(interval)) {
+        const x = f === 0 ? NUT_X - 2 : (fretX(f-1) + fretX(f)) / 2;
+        const y = stringY(s);
+        const isRoot = interval === 0;
+        const isBlue = blueNotes.includes(interval);
+
+        let color = isRoot ? '#c8922a' : isBlue ? '#b84a1c' : '#4a8a42';
+        let r = isRoot ? 10 : 8;
+
+        // Lick overlay
+        if(state.lick !== null) {
+          color = '#3a2a50';
+          r = 7;
+        }
+
+        circle(svg, x, y, r, color, isRoot ? '#ffdd88' : 'rgba(255,255,255,0.3)');
+        const noteName = NOTES[(rootIdx + interval) % 12];
+        if(r >= 8) text(svg, x, y+3.5, interval===0 ? 'R' : noteName, isRoot ? '#1a1208' : '#fff', '0.6rem', 'middle');
+      }
+    }
+  }
+
+  // Lick tab overlay: highlight specific fret/string combos
+  if(state.lick !== null) {
+    drawLickNotes(svg, rootIdx);
+  }
+}
+
+function drawLickNotes(svg, rootIdx) {
+  // Parse lick tab to get fret positions
+  // We'll visually highlight by adding bright dots in a contrasting color
+  // Since tab is display-only, we'll add an overlay box on the fretboard
+  // Simplified: show a highlight band for the lick's general position
+  const licks = LICKS[state.key] || LICKS['G'];
+  if(!licks || state.lick >= licks.length) return;
+  
+  // Draw a subtle overlay note — just mark open position and box 1
+  // The real tab is shown in the info panel
+}
+
+// SVG helpers
+function rect(svg, x, y, w, h, fill, rx=0) {
+  const el = document.createElementNS('http://www.w3.org/2000/svg','rect');
+  el.setAttribute('x', x); el.setAttribute('y', y);
+  el.setAttribute('width', w); el.setAttribute('height', h);
+  el.setAttribute('fill', fill); el.setAttribute('rx', rx);
+  svg.appendChild(el); return el;
+}
+
+function line(svg, x1, y1, x2, y2, stroke='#888', sw=1) {
+  const el = document.createElementNS('http://www.w3.org/2000/svg','line');
+  el.setAttribute('x1',x1); el.setAttribute('y1',y1);
+  el.setAttribute('x2',x2); el.setAttribute('y2',y2);
+  el.setAttribute('stroke',stroke); el.setAttribute('stroke-width',sw);
+  svg.appendChild(el); return el;
+}
+
+function circle(svg, cx, cy, r, fill, stroke='none') {
+  const el = document.createElementNS('http://www.w3.org/2000/svg','circle');
+  el.setAttribute('cx',cx); el.setAttribute('cy',cy); el.setAttribute('r',r);
+  el.setAttribute('fill',fill); el.setAttribute('stroke',stroke); el.setAttribute('stroke-width','1.5');
+  svg.appendChild(el); return el;
+}
+
+function text(svg, x, y, content, fill, fs, anchor='start') {
+  const el = document.createElementNS('http://www.w3.org/2000/svg','text');
+  el.setAttribute('x',x); el.setAttribute('y',y);
+  el.setAttribute('fill',fill); el.setAttribute('font-size',fs);
+  el.setAttribute('text-anchor',anchor);
+  el.setAttribute('font-family','Source Code Pro, monospace');
+  el.textContent = content;
+  svg.appendChild(el); return el;
+}
+
+// ============================================================
+// INFO PANEL
+// ============================================================
+
+const SCALE_INFO = {
+  major_pent: {
+    title: 'Major Pentatonic Scale',
+    desc: 'The backbone of bluegrass lead playing. Five notes, no clams — everything sounds good. In G, this is the scale you hear in "Will the Circle Be Unbroken," "Rocky Top," and thousands more. Learn this first, in all positions.',
+    positions: [
+      { name: 'Open / Box 1', frets: '0–4', desc: 'Most comfortable starting point. Includes open strings.' },
+      { name: 'Box 2', frets: '5–8', desc: 'Middle of the neck — great for solos.' },
+      { name: 'Box 3', frets: '7–12', desc: 'Upper reach, bright tone.' },
+      { name: 'Box 4', frets: '9–12', desc: 'Overlaps Box 3, different fingering.' },
+      { name: 'Box 5', frets: '12+', desc: 'Octave repeat of Box 1.' },
+    ],
+    tips: [
+      'Learn one box thoroughly before moving to the next.',
+      'Connect boxes by finding the shared notes at the edges.',
+      'Play along with songs you know — your ear will confirm when you\'re "in the pocket."',
+      'Try starting and ending licks on the root note (R) — it sounds resolved.',
+      'Bluegrass tempos are fast; start slow with a metronome and build up.',
+    ]
+  },
+  minor_pent: {
+    title: 'Minor Pentatonic Scale',
+    desc: 'Less common in straight bluegrass, but essential for old-time, blues-tinged tunes, and modal pieces. The minor pentatonic over a major key chord creates that lonesome mountain sound. Try it over a G chord — it shouldn\'t work, but it does.',
+    positions: [
+      { name: 'Box 1', frets: '3–6 (in G)', desc: 'The classic rock box — works in bluegrass too.' },
+      { name: 'Open position', frets: '0–3', desc: 'Great for dark, lonesome licks.' },
+    ],
+    tips: [
+      'In G, the relative minor is E minor — the minor pentatonic in E fits perfectly over G progressions.',
+      'Bend the b3 (minor 3rd) up slightly for a "crying" blues sound.',
+      'Jerry Garcia mixed major and minor pentatonic constantly — it\'s valid even in bluegrass.',
+      'Less is more with this scale in a bluegrass context.',
+    ]
+  },
+  blues: {
+    title: 'Blues Scale',
+    desc: 'The major pentatonic with one added "blue note" — the flatted 5th (or b3 in minor context). That extra note is pure tension and release. You hear it in Doc Watson\'s flat-picking and virtually every fiddle tune.',
+    positions: [
+      { name: 'Box 1 + blue note', frets: '0–4', desc: 'Add fret 1 on the B string (in G) for the b5.' },
+      { name: 'Full box', frets: '3–6', desc: 'The classic blues box with all 6 tones.' },
+    ],
+    tips: [
+      'The blue note (b5) sounds best as a passing tone — don\'t sit on it.',
+      'Slide into the blue note from below for maximum expression.',
+      'Think of it as "spice" — a little goes a long way.',
+      'Doc Watson used the blues scale constantly in "Shady Grove" and similar modal tunes.',
+    ]
+  },
+  major: {
+    title: 'Major Scale (All 7 Notes)',
+    desc: 'The full diatonic major scale gives you every melodic option. In bluegrass, it\'s used for "note-for-note" fiddle tune transcriptions. Harder to improvise with than pentatonic, but essential for melody playing.',
+    positions: [
+      { name: 'Open position', frets: '0–3', desc: 'Most natural in G and D.' },
+      { name: 'Box at 5th fret', frets: '5–8', desc: 'Moveable shape.' },
+      { name: 'Three-octave scale', frets: '0–15', desc: 'Full range, requires position shifts.' },
+    ],
+    tips: [
+      'Learn the major scale as a way to understand chord tones and arpeggios.',
+      'In fiddle tunes, the melody often stays mostly in the major scale.',
+      'Chord tones (1-3-5) within the scale are your safe landing spots.',
+      'The 4th and 7th scale degrees create tension — resolve them to nearby chord tones.',
+    ]
+  },
+  mixolydian: {
+    title: 'Mixolydian Mode',
+    desc: 'A major scale with a flatted 7th. This is the modal sound of "Old Joe Clark," "Shady Grove," and many Appalachian tunes. It gives that slightly Celtic, open-ended sound that is quintessentially mountain music.',
+    positions: [
+      { name: 'Open G Mixolydian', frets: '0–3', desc: 'Natural in the key of G.' },
+      { name: 'Moveable box', frets: '5–9', desc: 'Same shape as major, flatted 7th.' },
+    ],
+    tips: [
+      'The difference from major is just one note — the b7. Find it and emphasize it.',
+      'Mixolydian fits perfectly over dominant 7th chords (G7, D7, A7).',
+      '"House of the Rising Sun" and "Norwegian Wood" are Dorian; "Old Joe Clark" is Mixolydian.',
+      'Try playing G Mixolydian over a straight G vamp — notice the slightly different flavor.',
+    ]
+  },
+  dorian: {
+    title: 'Dorian Mode',
+    desc: 'Minor with a raised 6th. Used in tunes like "Scarborough Fair" and some Celtic pieces that have crossed into old-time tradition. Less common than mixolydian in bluegrass, but gives beautiful minor color.',
+    positions: [
+      { name: 'Open A Dorian', frets: '0–3', desc: 'Natural over Am chord.' },
+      { name: 'Box at 5th fret', frets: '5–8', desc: 'In G context.' },
+    ],
+    tips: [
+      'The raised 6th is what separates Dorian from natural minor — it brightens the sound slightly.',
+      'If a song goes from Am to D (or Dm to G), Dorian fits beautifully.',
+      'Many Irish and Scottish tunes are in Dorian — huge overlap with old-time.',
+    ]
+  }
+};
+
+function renderInfoPanel() {
+  const panel = document.getElementById('infoPanel');
+  const scale = SCALES[state.mode];
+  const info = SCALE_INFO[state.mode];
+
+  if(state.view === 'info') {
+    // Check if there's a lick selected
+    if(state.lick !== null) {
+      const lickArr = LICKS[state.key] || LICKS['G'];
+      const lick = lickArr ? lickArr[state.lick] : null;
+      if(lick) {
+        panel.innerHTML = `
+          <div class="info-title">${lick.name}</div>
+          <div style="color:var(--gold-dim);font-size:0.8rem;font-style:italic;margin-bottom:0.6rem;">${lick.tag}</div>
+          <p class="info-desc">${lick.desc}</p>
+          <div class="tab-display">${lick.tab.replace(/</g,'&lt;').replace(/>/g,'&gt;')}</div>
+          <p class="tab-note">Read tab left to right. Numbers = fret. 0 = open string. h = hammer-on. p = pull-off.</p>
+          <div class="tip-box"><strong>Practice Tip:</strong> ${lick.tip}</div>
+        `;
+        return;
+      }
+    }
+
+    panel.innerHTML = `
+      <div class="info-title">${info.title}</div>
+      <p class="info-desc">${info.desc}</p>
+      <div class="tip-box" style="background:rgba(200,146,42,0.08);border-left-color:var(--gold-dim);">
+        <strong style="color:var(--gold);">Notes in ${state.key}:</strong> 
+        ${SCALES[state.mode].intervals.map(i => {
+          const n = NOTES[(noteIndex(state.key) + i) % 12];
+          return `<span style="font-family:'Source Code Pro',monospace;color:${i===0?'var(--note-root)':'var(--cream)'};">${n}</span>`;
+        }).join(' · ')}
+      </div>
+    `;
+  } else if(state.view === 'positions') {
+    const positions = info.positions;
+    panel.innerHTML = `
+      <div class="info-title" style="margin-bottom:1rem;">Scale Positions — ${state.key} ${scale.name}</div>
+      <div class="positions-grid">
+        ${positions.map((p,i) => `
+          <div class="position-card">
+            <div class="pos-name">${p.name}</div>
+            <div style="font-family:'Source Code Pro',monospace;font-size:0.75rem;color:var(--gold-dim);margin:0.2rem 0;">Frets ${p.frets}</div>
+            <div class="pos-desc">${p.desc}</div>
+          </div>
+        `).join('')}
+      </div>
+      <div class="tip-box" style="margin-top:1rem;">
+        <strong>The CAGED System:</strong> The major scale has 5 repeating positions on the guitar neck, each related to an open chord shape (C, A, G, E, D). Once you see the patterns, the whole neck opens up.
+      </div>
+    `;
+  } else if(state.view === 'practice') {
+    panel.innerHTML = `
+      <div class="info-title" style="margin-bottom:1rem;">Practice Strategies</div>
+      <ul class="practice-tips">
+        ${info.tips.map(t => `<li>${t}</li>`).join('')}
+        <li>Record yourself. Even just your phone propped up. You'll hear things you miss while playing.</li>
+        <li>Play the scale slowly ascending and descending, then try starting on different scale tones.</li>
+        <li>Jam with a drone: tune a string to G and strum it open while you noodle with the scale on other strings.</li>
+        <li>Learn the same lick in two different positions — it trains your eye to see the shapes, not just the fret numbers.</li>
+      </ul>
+    `;
+  }
+}
+
+// ============================================================
+// LICK BUTTONS
+// ============================================================
+
+function renderLickList() {
+  const list = document.getElementById('lickList');
+  const licks = LICKS[state.key] || [];
+  
+  if(licks.length === 0) {
+    list.innerHTML = `<div style="color:var(--cream-dim);font-size:0.82rem;font-style:italic;">No specific licks yet for ${state.key} — try G, A, D, or C</div>`;
+    return;
+  }
+
+  list.innerHTML = licks.map((l, i) => `
+    <button class="lick-btn ${state.lick === i ? 'active' : ''}" data-lick="${i}">
+      ${l.name}
+    </button>
+  `).join('');
+
+  list.querySelectorAll('.lick-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const idx = parseInt(btn.dataset.lick);
+      state.lick = state.lick === idx ? null : idx;
+      state.view = 'info';
+      updateAll();
+    });
+  });
+}
+
+// ============================================================
+// UPDATE FUNCTIONS
+// ============================================================
+
+function updateFbLabel() {
+  const label = document.getElementById('fbLabel');
+  const licks = LICKS[state.key] || [];
+  if(state.lick !== null && licks[state.lick]) {
+    label.textContent = `${state.key} — Lick: ${licks[state.lick].name}`;
+  } else {
+    label.textContent = `${state.key} ${SCALES[state.mode].name} — all frets 0–${FRET_COUNT}`;
+  }
+}
+
+function updateAll() {
+  drawFretboard();
+  renderInfoPanel();
+  renderLickList();
+  updateFbLabel();
+
+  // Update mode buttons
+  document.querySelectorAll('.mode-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.mode === state.mode);
+  });
+
+  // Update view tabs
+  document.querySelectorAll('.view-tab').forEach(t => {
+    t.classList.toggle('active', t.dataset.view === state.view);
+  });
+}
+
+// ============================================================
+// EVENT LISTENERS
+// ============================================================
+
+document.getElementById('keySelect').addEventListener('change', e => {
+  state.key = e.target.value;
+  state.lick = null;
+  updateAll();
+});
+
+document.querySelectorAll('.mode-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    state.mode = btn.dataset.mode;
+    state.lick = null;
+    updateAll();
+  });
+});
+
+document.querySelectorAll('.view-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    state.view = tab.dataset.view;
+    updateAll();
+  });
+});
+
+// ============================================================
+// INIT
+// ============================================================
+
+updateAll();
+</script>
+</body>
+</html>
